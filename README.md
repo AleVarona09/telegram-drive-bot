@@ -137,18 +137,3 @@ To rebuild after changing code: `docker compose up -d --build app-drive-bot`. Yo
 | Spring Data JPA | EF Core |
 | Flyway | EF Core migrations |
 | `MessageSource` | `IStringLocalizer` |
-
-## Roadmap
-
-After v1: open the bot to other users (quotas, terms of use, Google verification for the `drive` scope), HTTPS deployment on a VPS behind a reverse proxy, `rclone` as an alternative `DriveGateway`, and downloading from direct URLs with SSRF protection.
-
-## Author
-
-**Alejandro Varona**, senior .NET developer looking for opportunities in Spain and Europe.
-
-- LinkedIn: _add your link_
-- GitHub: _add your link_
-
-## License
-
-To be decided.
