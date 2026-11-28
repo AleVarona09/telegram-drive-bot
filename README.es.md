@@ -138,16 +138,6 @@ Para reconstruir tras cambiar código: `docker compose up -d --build app-drive-b
 | Flyway | Migraciones de EF Core |
 | `MessageSource` | `IStringLocalizer` |
 
-## Hoja de ruta
-
-Después de la v1: abrir el bot a otros usuarios (cuotas, términos de uso, verificación de Google para el scope `drive`), despliegue con HTTPS en un VPS detrás de un proxy inverso, `rclone` como `DriveGateway` alternativo y descarga desde URL directa con protección SSRF.
-
-## Autor
-
-**Alejandro Varona**, desarrollador .NET senior que busca oportunidades en España y Europa.
-
-- LinkedIn: _añade tu enlace_
-- GitHub: _añade tu enlace_
 
 ## Licencia
 
