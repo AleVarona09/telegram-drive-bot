@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: driveupbot
+  config:
+    import:
+      - optional:configtree:secrets/
+      - optional:configtree:/run/secrets/
+
+telegram:
+  api-url: ${TELEGRAM_API_URL:http://localhost:8081/bot}
