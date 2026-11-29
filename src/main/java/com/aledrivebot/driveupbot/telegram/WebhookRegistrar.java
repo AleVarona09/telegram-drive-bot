@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class WebhookRegistrar implements ApplicationRunner {
 
-    private static  final Logger log = LoggerFactory.getLogger(WebhookRegistrar.class);
+    private static final Logger log = LoggerFactory.getLogger(WebhookRegistrar.class);
 
     private final TelegramBot telegramBot;
     private final String url;
