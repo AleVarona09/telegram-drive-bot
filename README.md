@@ -14,16 +14,16 @@ Built with **Java 21 and Spring Boot 4**, as a learning project coming from .NET
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    TG["Telegram"] <--> API["telegram-bot-api<br/>(local mode)"]
-    API -- "webhook (internal HTTP)" --> APP["app-drive-bot<br/>(Spring Boot)"]
-    API --- VOL[("Shared volume")]
-    APP --- VOL
-    APP --> GD["Google Drive API"]
-    APP --> DB[("PostgreSQL")]
-    BR["User's browser"] -- "/oauth/callback" --> APP
-```
+Telegram
+   ⇅
+telegram-bot-api (local mode) ── shared volume ──┐
+   │ webhook (internal HTTP)                      │
+   ▼                                              │
+app-drive-bot (Spring Boot) ──────────────────────┘
+   ├──► Google Drive API
+   └──► PostgreSQL
+
+User's browser ──► /oauth/callback (app-drive-bot)
 
 ## Technology
 
