@@ -20,8 +20,10 @@ services:
       - telegram-bot-api
     environment:
       - TELEGRAM_API_URL=http://telegram-bot-api:8081/bot
+      - TELEGRAM_WEBHOOK_URL=http://app-drive-bot:8080/telegram/webhook
     secrets:
       - bot_token
+      - webhook_secret
     volumes:
       - tg-data:/var/lib/telegram-bot-api
     ports:
@@ -34,3 +36,5 @@ volumes:
 secrets:
   bot_token:
     file: ./secrets/bot_token
+  webhook_secret:
+    file: ./secrets/webhook_secret
