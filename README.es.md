@@ -14,16 +14,16 @@ Hecho con **Java 21 y Spring Boot 4**, como proyecto de aprendizaje viniendo de 
 
 ## Arquitectura
 
-```mermaid
-flowchart LR
-    TG["Telegram"] <--> API["telegram-bot-api<br/>(modo local)"]
-    API -- "webhook (HTTP interno)" --> APP["app-drive-bot<br/>(Spring Boot)"]
-    API --- VOL[("Volumen compartido")]
-    APP --- VOL
-    APP --> GD["API de Google Drive"]
-    APP --> DB[("PostgreSQL")]
-    BR["Navegador del usuario"] -- "/oauth/callback" --> APP
-```
+Telegram
+   ⇅
+telegram-bot-api (local mode) ── shared volume ──┐
+   │ webhook (internal HTTP)                      │
+   ▼                                              │
+app-drive-bot (Spring Boot) ──────────────────────┘
+   ├──► Google Drive API
+   └──► PostgreSQL
+
+User's browser ──► /oauth/callback (app-drive-bot)
 
 ## Tecnología
 
