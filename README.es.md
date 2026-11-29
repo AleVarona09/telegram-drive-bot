@@ -14,14 +14,17 @@ Hecho con **Java 21 y Spring Boot 4**, como proyecto de aprendizaje viniendo de 
 
 ## Arquitectura
 
-Telegram
-   ⇅
-telegram-bot-api (local mode) ── shared volume ──┐
-   │ webhook (internal HTTP)                      │
-   ▼                                              │
-app-drive-bot (Spring Boot) ──────────────────────┘
-   ├──► Google Drive API
-   └──► PostgreSQL
+Telegram <-> telegram-bot-api (local mode)
+                  |
+                  | webhook (internal HTTP)
+                  v
+           app-drive-bot (Spring Boot)
+                  |
+                  +--> Google Drive API
+                  +--> PostgreSQL
+                  +--> shared volume (with telegram-bot-api)
+
+User's browser --> /oauth/callback --> app-drive-bot
 
 User's browser ──► /oauth/callback (app-drive-bot)
 
