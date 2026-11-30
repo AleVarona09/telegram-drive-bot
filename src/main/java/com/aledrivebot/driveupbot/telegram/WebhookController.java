@@ -27,13 +27,13 @@ public class WebhookController {
             @RequestBody String body,
             @RequestHeader(name = "X-Telegram-Bot-Api-Secret-Token", required = false) String secretoParam) {
 
-
         if (secretoParam == null || !secret.equals(secretoParam)) {
             log.warn("Petición rechazada: clave inválida");
             return ResponseEntity.status(403).build();
         }
 
         Update update;
+
         try {
             update = BotUtils.parseUpdate(body);
         } catch (Exception e) {

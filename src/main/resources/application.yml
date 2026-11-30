@@ -9,3 +9,5 @@ spring:
 telegram:
   api-url: ${TELEGRAM_API_URL:http://localhost:8081/bot}
   webhook-url: ${TELEGRAM_WEBHOOK_URL:http://host.docker.internal:8080/telegram/webhook}
+  allows_id: ${ALLOWED_TELEGRAM_IDS:}
+  allows_username: ${ALLOWED_TELEGRAM_USERNAMES:}

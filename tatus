@@ -1,0 +1,44 @@
+[1mdiff --git a/src/main/java/com/aledrivebot/driveupbot/telegram/UpdateRouter.java b/src/main/java/com/aledrivebot/driveupbot/telegram/UpdateRouter.java[m
+[1mindex 1c77cc3..2c80cf9 100644[m
+[1m--- a/src/main/java/com/aledrivebot/driveupbot/telegram/UpdateRouter.java[m
+[1m+++ b/src/main/java/com/aledrivebot/driveupbot/telegram/UpdateRouter.java[m
+[36m@@ -1,4 +1,39 @@[m
+ package com.aledrivebot.driveupbot.telegram;[m
+ [m
+[32m+[m[32mimport com.pengrad.telegrambot.TelegramBot;[m
+[32m+[m[32mimport com.pengrad.telegrambot.model.Update;[m
+[32m+[m[32mimport com.pengrad.telegrambot.request.SendMessage;[m
+[32m+[m[32mimport com.pengrad.telegrambot.response.SendResponse;[m
+[32m+[m[32mimport org.slf4j.Logger;[m
+[32m+[m[32mimport org.slf4j.LoggerFactory;[m
+[32m+[m[32mimport org.springframework.stereotype.Component;[m
+[32m+[m
+[32m+[m[32mimport java.text.MessageFormat;[m
+[32m+[m
+[32m+[m[32m@Component[m
+ public class UpdateRouter {[m
+[32m+[m
+[32m+[m[32m    private static final Logger log = LoggerFactory.getLogger(UpdateRouter.class);[m
+[32m+[m
+[32m+[m[32m    private final TelegramBot telegramBot;[m
+[32m+[m
+[32m+[m[32m    public UpdateRouter(TelegramBot telegramBot) {[m
+[32m+[m[32m        this.telegramBot = telegramBot;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    public void handle(Update update) {[m
+[32m+[m[32m        if (update.message() == null) return;[m
+[32m+[m[32m        String texto = update.message().text();[m
+[32m+[m[32m        if (texto == null || texto.isEmpty()) return;[m
+[32m+[m
+[32m+[m[32m        String newMessage = String.format("El mensaje recibido es: %s", texto);[m
+[32m+[m
+[32m+[m[32m        SendResponse response = telegramBot.execute([m
+[32m+[m[32m                new SendMessage(update.message().chat().id(), newMessage));[m
+[32m+[m
+[32m+[m[32m        if (!response.isOk()) {[m
+[32m+[m[32m            log.warn("Envio fallido: {} {}", response.errorCode(), response.description());[m
+[32m+[m[32m        }[m
+[32m+[m[32m    }[m
+[32m+[m
+ }[m

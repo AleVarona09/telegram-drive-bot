@@ -21,6 +21,8 @@ services:
     environment:
       - TELEGRAM_API_URL=http://telegram-bot-api:8081/bot
       - TELEGRAM_WEBHOOK_URL=http://app-drive-bot:8080/telegram/webhook
+      - ALLOWED_TELEGRAM_IDS=${ALLOWS_ID:-}
+      - ALLOWED_TELEGRAM_USERNAMES=${ALLOWS_USERNAME:-}
     secrets:
       - bot_token
       - webhook_secret
